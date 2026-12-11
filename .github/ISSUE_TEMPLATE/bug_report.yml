@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in Ripen is broken or behaves unexpectedly.
+labels: [bug]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+      placeholder: e.g. macOS 15.2, Windows 11 24H2, Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ripen version
+      description: The release you downloaded (e.g. v0.1.0), and which file (dmg, AppImage, snap, setup.exe…).
+      placeholder: v0.1.0, Ripen_Linux_amd64.AppImage
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a 25 min Pomodoro
+        2. Pause it from the menu bar
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log file
+      description: |
+        Please attach today's log file (ripen.YYYY-MM-DD.log). It can include your user folder path and tag names, so look it over before attaching.
+        - macOS: `~/Library/Logs/Ripen/`
+        - Linux: `~/.local/state/Ripen/logs/`
+        - Windows: `%LOCALAPPDATA%\Ripen\logs\`
+      placeholder: Drag the file here, or paste the relevant lines.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
